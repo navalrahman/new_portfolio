@@ -39,7 +39,7 @@ const About = () => {
               I've worked across healthcare tech, food-tech, and social platforms, leading frontend teams and delivering features that users actually love using.
             </p>
             <p>
-              Based in <strong className="text-foreground font-medium">Malappuram, Kerala</strong>. Studied Computer Application at Safi Institute, Calicut University. Always learning, always shipping.
+              Based in <strong className="text-foreground font-medium">Bangalore, Karnataka</strong>. Studied Computer Application at Safi Institute, Calicut University. Always learning, always shipping.
             </p>
           </div>
         </motion.div>
