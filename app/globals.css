@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
 
-@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-border: var(--border);
+
+  /* monochrome system */
+  --color-accent: var(--foreground);
+  --color-accent2: var(--foreground);
+  --color-accent3: var(--foreground);
+
+  --color-muted: var(--muted);
+
+  --shadow-glow: 0 0 40px rgba(0, 0, 0, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────── LIGHT MODE ───────── */
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+
+  --surface: #ffffff;
+  --card: #ffffff;
+
+  --border: #e5e5e5;
+  --muted: #6b7280;
+}
+
+/* ───────── DARK MODE ───────── */
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+
+  --surface: #0a0a0a;
+  --card: #111111;
+
+  --border: #1f1f1f;
+  --muted: #9ca3af;
+}
+
+/* ───────── BASE ───────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ───────── GLASS EFFECT ───────── */
+.glass {
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ───────── NOISE OVERLAY ───────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.05;
+}
+
+/* ───────── TEXT UTILITIES ───────── */
+@layer utilities {
+  .text-primary {
+    color: var(--foreground);
+  }
+
+  .text-secondary {
+    color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+}
+
+/* ───────── INTERACTIONS ───────── */
+.interactive {
+  transition: all 0.25s ease;
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+/* ───────── ANIMATIONS ───────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1.0);
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.typewriter-cursor {
+  @apply inline-block ml-1 animate-pulse;
+}
+
+/* ───────── ACCESSIBILITY ───────── */
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* ───────── SCROLLBAR ───────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
